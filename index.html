@@ -1,0 +1,1164 @@
+﻿<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Bandros — Pemesanan Tiket Bus Wisata Kota Bandung</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script>
+    (function () {
+      var isMobile = window.matchMedia('(max-width: 768px)').matches ||
+        (/Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent) && window.innerWidth <= 1024);
+      document.documentElement.setAttribute('data-device', isMobile ? 'mobile' : 'desktop');
+    })();
+  </script>
+</head>
+<body class="is-landing-view">
+
+  <!-- ==========================================================================
+       MAIN LANDING PAGE (Beranda Utama Bandros)
+       ========================================================================== -->
+  <div class="landing-page" id="view-landing">
+    <!-- Official Channel Announcement Bar -->
+    <div class="landing-announcement" role="region" aria-label="Informasi Jalur Resmi">
+      <div class="landing-container announcement-inner">
+        <svg class="announcement-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+          <path d="M12 8v4"/>
+          <path d="M12 16h.01"/>
+        </svg>
+        <p class="announcement-text" data-i18n="announcement">
+          <strong>Jalur Resmi Bandros:</strong> Pemesanan dan pembayaran hanya dilakukan melalui website ini atau loket resmi halte. Hindari transaksi di luar jalur resmi.
+        </p>
+      </div>
+    </div>
+
+    <!-- Landing Navbar -->
+    <header class="landing-header">
+      <div class="landing-container landing-nav-inner">
+        <a href="#beranda" class="landing-brand" id="landing-brand-link" aria-label="Bandros Beranda">
+          <span class="landing-brand-badge" aria-hidden="true">
+            <img src="assets/bus-icon.svg" alt="" class="landing-brand-svg">
+          </span>
+          <span class="landing-brand-name">BANDROS</span>
+        </a>
+
+        <div class="landing-lang-switch" role="group" aria-label="Pilih Bahasa">
+          <button type="button" class="lang-pill active" data-lang="id" aria-pressed="true">ID</button>
+          <button type="button" class="lang-pill" data-lang="en" aria-pressed="false">EN</button>
+        </div>
+      </div>
+    </header>
+
+    <main class="landing-main">
+      <!-- Hero Banner + Overlapping Search Bar -->
+      <section class="landing-hero-section" aria-label="Jelajahi Bandung dengan Bandros">
+        <div class="landing-container">
+          <div class="landing-hero-card">
+            <img
+              src="assets/images/hero-bandros-bus.jpg"
+              alt="Bus wisata retro merah Bandros (Bandung Tour on Bus) di jalanan Kota Bandung"
+              class="landing-hero-img"
+              width="1400"
+              height="933"
+              fetchpriority="high"
+            >
+            <div class="landing-hero-scrim" aria-hidden="true"></div>
+            <button type="button" class="hero-corner-curl" id="btn-curl-page" aria-label="Buka halaman Bandros">
+              <svg viewBox="0 0 84 84" width="84" height="84" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                  <linearGradient id="curl-red-bg" x1="0" y1="0" x2="84" y2="84" gradientUnits="userSpaceOnUse">
+                    <stop offset="0%" stop-color="#b91c1c"/>
+                    <stop offset="55%" stop-color="#d92d20"/>
+                    <stop offset="100%" stop-color="#dc2626"/>
+                  </linearGradient>
+                  <linearGradient id="curl-flap-grad" x1="8" y1="6" x2="62" y2="62" gradientUnits="userSpaceOnUse">
+                    <stop offset="0%" stop-color="#eabbb3"/>
+                    <stop offset="35%" stop-color="#ffffff"/>
+                    <stop offset="72%" stop-color="#fff5f3"/>
+                    <stop offset="100%" stop-color="#f7d6d0"/>
+                  </linearGradient>
+                  <filter id="curl-shadow" x="-20%" y="-10%" width="140%" height="140%">
+                    <feDropShadow dx="-2" dy="4" stdDeviation="4" flood-color="#000000" flood-opacity="0.28"/>
+                  </filter>
+                  <clipPath id="curl-red-clip">
+                    <path d="M0 0 H84 V84 C54 46 38 30 0 0 Z"/>
+                  </clipPath>
+                </defs>
+                <!-- Red area revealed behind the curl -->
+                <path d="M0 0 H84 V84 C54 46 38 30 0 0 Z" fill="url(#curl-red-bg)"/>
+                <!-- Bandros doodle pattern on the red area -->
+                <image
+                  href="assets/images/bandros-doodle-pattern.jpg"
+                  x="-20"
+                  y="-20"
+                  width="140"
+                  height="140"
+                  preserveAspectRatio="xMidYMid slice"
+                  clip-path="url(#curl-red-clip)"
+                  style="filter: invert(1) contrast(1.3); mix-blend-mode: multiply; opacity: 0.65;"
+                />
+                <!-- Curled white/warm-tinted paper flap -->
+                <path d="M0 0 C22 20 26 42 23 59 C40 56 60 60 84 84 C58 46 38 24 0 0 Z" fill="url(#curl-flap-grad)" filter="url(#curl-shadow)"/>
+              </svg>
+            </button>
+
+            <div class="landing-hero-content">
+              <h1 class="landing-hero-title" data-i18n="heroTitle">
+                Jelajahi Cerita<br>Klasik Bandung<br>dari Atas Bus Retro
+              </h1>
+              <p class="landing-hero-desc" data-i18n="heroDesc">
+                Dari ramainya Alun-Alun hingga deretan fasad Art Deco di Braga, lihat bagaimana Bandung menyimpan cerita di setiap belokan.
+              </p>
+
+              <div class="landing-hero-pills">
+                <div class="hero-feature-item">
+                  <span class="hero-pill-icon" aria-hidden="true">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                  </span>
+                  <span data-i18n="pillStop">Pilih halte Bandros</span>
+                </div>
+                <div class="hero-feature-item">
+                  <span class="hero-pill-icon" aria-hidden="true">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                  </span>
+                  <span data-i18n="pillSchedule">Cek jadwal tur</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Overlapping Floating Search Bar -->
+          <form class="landing-search-bar" id="landing-search-form" novalidate>
+            <div class="search-field-group">
+              <label for="landing-stop-select" class="search-field-label" data-i18n="labelStop">Halte Bandros</label>
+              <div class="search-select-wrap">
+                <select id="landing-stop-select" class="search-field-control">
+                  <option value="alun-alun">Alun-Alun</option>
+                  <option value="diponegoro">Jl. Diponegoro (Gasibu)</option>
+                  <option value="braga">Kawasan Braga</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="search-divider" aria-hidden="true"></div>
+
+            <div class="search-field-group">
+              <label for="landing-session-select" class="search-field-label" data-i18n="labelDate">Waktu Tur</label>
+              <select id="landing-session-select" class="search-field-control" aria-label="Pilih sesi waktu tur">
+                <option value="" data-i18n="sessionOptional" selected>Pilih Waktu</option>
+                <option value="pagi" data-i18n="sessionPagi">Pagi</option>
+                <option value="siang" data-i18n="sessionSiang">Siang</option>
+                <option value="sore" data-i18n="sessionMalam">Malam</option>
+              </select>
+            </div>
+
+            <button type="submit" class="landing-search-submit" id="btn-landing-search">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+              <span data-i18n="btnSearch">Cari Jadwal</span>
+            </button>
+          </form>
+        </div>
+      </section>
+
+      <!-- Destinasi Tur Section -->
+      <section class="landing-destinations" aria-labelledby="dest-heading">
+        <div class="landing-container">
+          <header class="dest-header">
+            <h2 class="landing-section-title" id="dest-heading" data-i18n="destTitle">Destinasi Tur</h2>
+            <p class="landing-section-sub" data-i18n="destSub">
+              Empat titik, empat cerita. Ikuti urutannya dari ruang berkumpul warga hingga bangunan yang menjadi ikon Bandung.
+            </p>
+          </header>
+
+          <!-- 4-Step Timeline -->
+          <div class="dest-timeline" aria-label="Urutan Destinasi Tur">
+            <div class="dest-timeline-line" aria-hidden="true"></div>
+            <span class="dest-step-dot">01</span>
+            <span class="dest-step-dot">02</span>
+            <span class="dest-step-dot">03</span>
+            <span class="dest-step-dot">04</span>
+          </div>
+
+          <!-- 4 Destination Cards -->
+          <div class="dest-grid">
+            <article class="dest-card" data-dest-card="0">
+              <div class="dest-card-media">
+                <img src="assets/images/dest-alun-alun.jpg" alt="Alun-Alun Bandung dan Masjid Raya Bandung" loading="lazy" width="800" height="533">
+              </div>
+              <div class="dest-card-body">
+                <h3 class="dest-card-title" data-i18n="dest1Title">Alun-Alun Bandung</h3>
+                <p class="dest-card-loc">
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                  <span data-i18n="dest1Loc">Jalan Asia Afrika</span>
+                </p>
+                <p class="dest-card-desc" data-i18n="dest1Desc">
+                  Di pusat kota, Alun-Alun dan Masjid Raya menjadi tempat warga berkumpul di kawasan bersejarah Asia Afrika.
+                </p>
+              </div>
+            </article>
+
+            <article class="dest-card" data-dest-card="1">
+              <div class="dest-card-media">
+                <img src="assets/images/dest-braga.jpg" alt="Kawasan bersejarah Jalan Braga Bandung" loading="lazy" width="800" height="533">
+              </div>
+              <div class="dest-card-body">
+                <h3 class="dest-card-title" data-i18n="dest2Title">Jalan Braga</h3>
+                <p class="dest-card-loc">
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                  <span data-i18n="dest2Loc">Sumur Bandung</span>
+                </p>
+                <p class="dest-card-desc" data-i18n="dest2Desc">
+                  Pada 1920-an, Braga dikenal sebagai tempat berjalan-jalan. Kafe, pertokoan, dan fasad Art Deco ikut membentuk julukan Paris van Java.
+                </p>
+              </div>
+            </article>
+
+            <article class="dest-card" data-dest-card="2">
+              <div class="dest-card-media">
+                <img src="assets/images/dest-gedung-merdeka.jpg" alt="Gedung Merdeka di Jalan Asia Afrika Bandung" loading="lazy" width="800" height="533">
+              </div>
+              <div class="dest-card-body">
+                <h3 class="dest-card-title" data-i18n="dest3Title">Gedung Merdeka</h3>
+                <p class="dest-card-loc">
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                  <span data-i18n="dest3Loc">Jalan Asia Afrika</span>
+                </p>
+                <p class="dest-card-desc" data-i18n="dest3Desc">
+                  Di gedung Art Deco ini, delegasi dari Asia dan Afrika bertemu pada Konferensi Asia Afrika 1955.
+                </p>
+              </div>
+            </article>
+
+            <article class="dest-card" data-dest-card="3">
+              <div class="dest-card-media">
+                <img src="assets/images/dest-gedung-sate.jpg" alt="Gedung Sate di Jalan Diponegoro Bandung" loading="lazy" width="800" height="533">
+              </div>
+              <div class="dest-card-body">
+                <h3 class="dest-card-title" data-i18n="dest4Title">Gedung Sate</h3>
+                <p class="dest-card-loc">
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                  <span data-i18n="dest4Loc">Jalan Diponegoro</span>
+                </p>
+                <p class="dest-card-desc" data-i18n="dest4Desc">
+                  Menara bertingkat dengan ornamen menyerupai tusuk sate membuat gedung di Jalan Diponegoro ini mudah dikenali.
+                </p>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- Tentang Bandros Section -->
+      <section class="landing-about" aria-labelledby="about-heading">
+        <div class="landing-container about-grid">
+          <div class="about-copy">
+            <span class="about-eyebrow" data-i18n="aboutEyebrow">TENTANG BANDROS</span>
+            <h2 class="landing-section-title about-title" id="about-heading" data-i18n="aboutTitle">
+              Keliling Bandung<br><span class="about-title-accent">bersama Bandros</span>
+            </h2>
+            <p class="about-paragraph" data-i18n="aboutP1">
+              Bandros, singkatan dari Bandung Tour on Bus, mengajakmu melihat kota dari atas bus wisata. Dari Alun-Alun, ceritanya berlanjut ke pertokoan lama Braga dan Gedung Merdeka, tempat Konferensi Asia Afrika berlangsung pada 1955.
+            </p>
+            <p class="about-paragraph" data-i18n="aboutP2">
+              Mulai dengan memilih halte keberangkatan dan tanggal tur, lalu cek jadwal perjalananmu.
+            </p>
+
+            <ul class="about-features">
+              <li class="about-feature-item">
+                <span class="about-feature-icon" aria-hidden="true">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="14" rx="2"/><line x1="3" y1="10" x2="21" y2="10"/><line x1="12" y1="4" x2="12" y2="18"/></svg>
+                </span>
+                <div>
+                  <h3 class="about-feature-title" data-i18n="feat1Title">Pemandangan dari atas bus</h3>
+                  <p class="about-feature-desc" data-i18n="feat1Desc">Dari jendela bus, amati bagaimana ruang publik, pertokoan, dan bangunan lama membentuk wajah Bandung.</p>
+                </div>
+              </li>
+
+              <li class="about-feature-item">
+                <span class="about-feature-icon" aria-hidden="true">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18"/><path d="M5 21V7l8-4v18"/><path d="M19 21V11l-6-4"/><path d="M9 9v.01"/><path d="M9 12v.01"/><path d="M9 15v.01"/><path d="M9 18v.01"/></svg>
+                </span>
+                <div>
+                  <h3 class="about-feature-title" data-i18n="feat2Title">Jejak sejarah Bandung</h3>
+                  <p class="about-feature-desc" data-i18n="feat2Desc">Perhatikan garis tegas dan lengkung fasad Art Deco di kawasan Braga dan Asia Afrika.</p>
+                </div>
+              </li>
+
+              <li class="about-feature-item">
+                <span class="about-feature-icon" aria-hidden="true">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
+                </span>
+                <div>
+                  <h3 class="about-feature-title" data-i18n="feat3Title">Momen untuk diabadikan</h3>
+                  <p class="about-feature-desc" data-i18n="feat3Desc">Abadikan detail yang menarik perhatianmu, dari papan nama toko hingga fasad bangunan lama.</p>
+                </div>
+              </li>
+            </ul>
+          </div>
+
+          <figure class="about-media">
+            <div class="about-photo-frame">
+              <img
+                src="assets/images/about-braga-corridor.jpg"
+                alt="Jalan Braga Bandung dengan deretan pertokoan lama dan pepohonan rindang"
+                loading="lazy"
+                width="1200"
+                height="800"
+              >
+            </div>
+            <figcaption class="about-caption" data-i18n="aboutCaption">
+              Jalan Braga, Bandung — pertokoan lama dan pejalan kaki masih mewarnai koridor ini.
+            </figcaption>
+          </figure>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- ==========================================================================
+       CURL SECRET / MEMORIAL PAGE (Muted Red + Doodle Pattern)
+       ========================================================================== -->
+  <section class="curl-empty-page" id="view-curl-page" hidden aria-label="Memorial Cerita Penumpang Bandros">
+    <div class="curl-empty-inner">
+      <div class="curl-page-header">
+        <button type="button" class="btn-curl-back" id="btn-curl-back">← Kembali</button>
+        <div class="curl-page-heading">
+          <h2 class="curl-page-title">Kenangan di Atas Bandros</h2>
+          <p class="curl-page-sub">Cerita dan momen berkesan dari wisatawan yang pernah menjelajahi Bandung bersama Bandros.</p>
+        </div>
+      </div>
+
+      <div class="memorial-grid">
+        <!-- Card 1: Jalan Braga -->
+        <article class="memorial-card">
+          <div class="memorial-media">
+            <span class="memorial-tag">Jalan Braga</span>
+            <svg viewBox="0 0 360 220" class="memorial-svg" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <rect width="360" height="220" fill="#efe4cb"/>
+              <circle cx="272" cy="52" r="24" fill="#e8c882"/>
+              <rect x="28" y="42" width="108" height="132" rx="4" fill="#ffffff" stroke="#1e293b" stroke-width="2"/>
+              <path d="M52 42 C52 24, 112 24, 112 42 Z" fill="#c98a18" stroke="#1e293b" stroke-width="2"/>
+              <rect x="44" y="64" width="18" height="24" rx="2" fill="#475569"/>
+              <rect x="73" y="64" width="18" height="24" rx="2" fill="#475569"/>
+              <rect x="102" y="64" width="18" height="24" rx="2" fill="#475569"/>
+              <rect x="52" y="106" width="60" height="18" rx="3" fill="#b91c1c"/>
+              <text x="82" y="118" text-anchor="middle" font-size="8.5" font-weight="700" fill="#ffffff" font-family="Inter, sans-serif">BRAGA 1920</text>
+              <rect x="148" y="68" width="106" height="106" rx="4" fill="#ffffff" stroke="#1e293b" stroke-width="2"/>
+              <rect x="168" y="88" width="22" height="26" rx="11" fill="#2e7d5b"/>
+              <rect x="206" y="88" width="22" height="26" rx="11" fill="#2e7d5b"/>
+              <line x1="274" y1="74" x2="274" y2="174" stroke="#1e293b" stroke-width="3"/>
+              <circle cx="274" cy="70" r="10" fill="#eab308" stroke="#1e293b" stroke-width="2"/>
+              <rect x="0" y="174" width="360" height="46" fill="#27323f"/>
+              <!-- Red Bandros Bus -->
+              <rect x="164" y="130" width="126" height="46" rx="10" fill="#b91c1c" stroke="#1e293b" stroke-width="2"/>
+              <rect x="176" y="138" width="24" height="16" rx="3" fill="#ffffff"/>
+              <rect x="206" y="138" width="24" height="16" rx="3" fill="#ffffff"/>
+              <rect x="236" y="138" width="24" height="16" rx="3" fill="#ffffff"/>
+              <circle cx="192" cy="176" r="10" fill="#1e293b" stroke="#ffffff" stroke-width="2"/>
+              <circle cx="264" cy="176" r="10" fill="#1e293b" stroke="#ffffff" stroke-width="2"/>
+            </svg>
+          </div>
+          <div class="memorial-body">
+            <h3 class="memorial-title">Suasana Pagi di Koridor Braga</h3>
+            <p class="memorial-quote">"Angin sepoi-sepoi dari atas Bandros sambil dengar cerita bangunan Art Deco era 1920-an."</p>
+            <div class="memorial-footer">
+              <span class="memorial-author">Anonymous ·<br>Des 2026</span>
+              <button type="button" class="btn-memorial-share" data-share-memory="Suasana Pagi di Koridor Braga — Anonymous" aria-label="Bagikan cerita" title="Bagikan cerita"><img src="assets/share.svg" alt="" class="memorial-share-icon"></button>
+            </div>
+          </div>
+        </article>
+
+        <!-- Card 2: Gedung Sate -->
+        <article class="memorial-card">
+          <div class="memorial-media">
+            <span class="memorial-tag">Gedung Sate</span>
+            <svg viewBox="0 0 360 220" class="memorial-svg" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <rect width="360" height="220" fill="#dcebf1"/>
+              <!-- Tusuk Sate Spire -->
+              <line x1="180" y1="16" x2="180" y2="42" stroke="#1e293b" stroke-width="2.5"/>
+              <circle cx="180" cy="18" r="3" fill="#eab308"/>
+              <circle cx="180" cy="25" r="3" fill="#eab308"/>
+              <circle cx="180" cy="32" r="3" fill="#eab308"/>
+              <polygon points="154,54 206,54 198,40 162,40" fill="#b91c1c"/>
+              <rect x="160" y="54" width="40" height="14" fill="#ffffff" stroke="#1e293b" stroke-width="1.5"/>
+              <polygon points="146,80 214,80 204,66 156,66" fill="#b91c1c"/>
+              <polygon points="74,98 286,98 274,80 86,80" fill="#3b4754"/>
+              <rect x="86" y="98" width="188" height="60" rx="3" fill="#ffffff" stroke="#1e293b" stroke-width="2"/>
+              <rect x="106" y="114" width="14" height="26" rx="7" fill="#c98a18"/>
+              <rect x="134" y="114" width="14" height="26" rx="7" fill="#c98a18"/>
+              <rect x="173" y="112" width="14" height="32" rx="7" fill="#b91c1c"/>
+              <rect x="212" y="114" width="14" height="26" rx="7" fill="#c98a18"/>
+              <rect x="240" y="114" width="14" height="26" rx="7" fill="#c98a18"/>
+              <rect x="0" y="158" width="360" height="20" fill="#1b6e47"/>
+              <rect x="0" y="178" width="360" height="42" fill="#27323f"/>
+            </svg>
+          </div>
+          <div class="memorial-body">
+            <h3 class="memorial-title">Melintas Depan Ikon Jawa Barat</h3>
+            <p class="memorial-quote">"Pemandu menjelaskan makna 6 ornamen tusuk sate di puncak menara dengan bahasa yang seru."</p>
+            <div class="memorial-footer">
+              <span class="memorial-author">Anonymous<br>· Des 2026</span>
+              <button type="button" class="btn-memorial-share" data-share-memory="Melintas Depan Ikon Jawa Barat — Anonymous" aria-label="Bagikan cerita" title="Bagikan cerita"><img src="assets/share.svg" alt="" class="memorial-share-icon"></button>
+            </div>
+          </div>
+        </article>
+
+        <!-- Card 3: Alun-Alun -->
+        <article class="memorial-card">
+          <div class="memorial-media">
+            <span class="memorial-tag">Alun-Alun</span>
+            <svg viewBox="0 0 360 220" class="memorial-svg" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <rect width="360" height="220" fill="#dcebf1"/>
+              <!-- Twin Minarets -->
+              <rect x="70" y="26" width="22" height="132" fill="#f5f0e1" stroke="#1e293b" stroke-width="1.5"/>
+              <path d="M68 26 Q81 12 94 26 Z" fill="#c98a18" stroke="#1e293b" stroke-width="1.5"/>
+              <rect x="268" y="26" width="22" height="132" fill="#f5f0e1" stroke="#1e293b" stroke-width="1.5"/>
+              <path d="M266 26 Q279 12 292 26 Z" fill="#c98a18" stroke="#1e293b" stroke-width="1.5"/>
+              <!-- Mosque Dome & Main Hall -->
+              <path d="M126 98 C126 62, 234 62, 234 98 Z" fill="#1b6e47" stroke="#1e293b" stroke-width="1.5"/>
+              <rect x="114" y="98" width="132" height="60" fill="#ffffff" stroke="#1e293b" stroke-width="2"/>
+              <rect x="0" y="158" width="360" height="20" fill="#1b6e47"/>
+              <rect x="0" y="178" width="360" height="42" fill="#27323f"/>
+            </svg>
+          </div>
+          <div class="memorial-body">
+            <h3 class="memorial-title">Titik Kumpul Pagi yang Ramai</h3>
+            <p class="memorial-quote">"Begitu kuota 10 orang terisi penuh di satu bus, Bandros langsung berangkat keliling kota."</p>
+            <div class="memorial-footer">
+              <span class="memorial-author">Anonymous<br>· Des 2026</span>
+              <button type="button" class="btn-memorial-share" data-share-memory="Titik Kumpul Pagi yang Ramai — Anonymous" aria-label="Bagikan cerita" title="Bagikan cerita"><img src="assets/share.svg" alt="" class="memorial-share-icon"></button>
+            </div>
+          </div>
+        </article>
+
+        <!-- Row 2 - Card 4: Asia Afrika -->
+        <article class="memorial-card">
+          <div class="memorial-media">
+            <span class="memorial-tag">Asia Afrika</span>
+            <svg viewBox="0 0 360 220" class="memorial-svg" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <rect width="360" height="220" fill="#efe4cb"/>
+              <rect x="44" y="54" width="272" height="118" rx="4" fill="#ffffff" stroke="#1e293b" stroke-width="2"/>
+              <rect x="64" y="76" width="34" height="50" rx="17" fill="#475569"/>
+              <rect x="114" y="76" width="34" height="50" rx="17" fill="#475569"/>
+              <rect x="164" y="76" width="34" height="50" rx="17" fill="#b91c1c"/>
+              <rect x="214" y="76" width="34" height="50" rx="17" fill="#475569"/>
+              <rect x="264" y="76" width="34" height="50" rx="17" fill="#475569"/>
+              <rect x="108" y="38" width="144" height="20" rx="3" fill="#b91c1c"/>
+              <text x="180" y="51" text-anchor="middle" font-size="9" font-weight="700" fill="#ffffff" font-family="Inter, sans-serif">GEDUNG MERDEKA</text>
+              <rect x="0" y="172" width="360" height="48" fill="#27323f"/>
+            </svg>
+          </div>
+          <div class="memorial-body">
+            <h3 class="memorial-title">Jejak Sejarah 1955 dari Dek Atas</h3>
+            <p class="memorial-quote">"Melihat Gedung Merdeka langsung dari bus terbuka bikin cerita sejarah terasa hidup banget."</p>
+            <div class="memorial-footer">
+              <span class="memorial-author">Anonymous<br>· Nov 2026</span>
+              <button type="button" class="btn-memorial-share" data-share-memory="Jejak Sejarah 1955 dari Dek Atas — Anonymous" aria-label="Bagikan cerita" title="Bagikan cerita"><img src="assets/share.svg" alt="" class="memorial-share-icon"></button>
+            </div>
+          </div>
+        </article>
+
+        <!-- Row 2 - Card 5: Jalan Braga (Malam) -->
+        <article class="memorial-card">
+          <div class="memorial-media">
+            <span class="memorial-tag">Bandros Malam</span>
+            <svg viewBox="0 0 360 220" class="memorial-svg" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <rect width="360" height="220" fill="#1e293b"/>
+              <circle cx="64" cy="48" r="18" fill="#fde68a"/>
+              <rect x="44" y="70" width="96" height="104" rx="4" fill="#334155" stroke="#0f172a" stroke-width="2"/>
+              <rect x="62" y="90" width="22" height="26" rx="2" fill="#fbbf24"/>
+              <rect x="98" y="90" width="22" height="26" rx="2" fill="#fbbf24"/>
+              <rect x="156" y="52" width="120" height="122" rx="4" fill="#334155" stroke="#0f172a" stroke-width="2"/>
+              <rect x="176" y="76" width="24" height="28" rx="2" fill="#fde047"/>
+              <rect x="218" y="76" width="24" height="28" rx="2" fill="#fde047"/>
+              <rect x="0" y="174" width="360" height="46" fill="#0f172a"/>
+              <rect x="148" y="130" width="126" height="44" rx="10" fill="#b91c1c" stroke="#ffffff" stroke-width="1.5"/>
+              <circle cx="176" cy="174" r="9" fill="#0f172a" stroke="#ffffff" stroke-width="2"/>
+              <circle cx="246" cy="174" r="9" fill="#0f172a" stroke="#ffffff" stroke-width="2"/>
+            </svg>
+          </div>
+          <div class="memorial-body">
+            <h3 class="memorial-title">Lampu Hangat Braga Malam Hari</h3>
+            <p class="memorial-quote">"Sesi malam akhir pekan paling berkesan—lampu jalanan dan musik akustik di kafe sepanjang Braga."</p>
+            <div class="memorial-footer">
+              <span class="memorial-author">Anonymous<br>· Nov 2026</span>
+              <button type="button" class="btn-memorial-share" data-share-memory="Lampu Hangat Braga Malam Hari — Anonymous" aria-label="Bagikan cerita" title="Bagikan cerita"><img src="assets/share.svg" alt="" class="memorial-share-icon"></button>
+            </div>
+          </div>
+        </article>
+
+        <!-- Row 2 - Card 6: Taman Balai Kota -->
+        <article class="memorial-card">
+          <div class="memorial-media">
+            <span class="memorial-tag">Balai Kota</span>
+            <svg viewBox="0 0 360 220" class="memorial-svg" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <rect width="360" height="220" fill="#dcebf1"/>
+              <circle cx="72" cy="112" r="42" fill="#1b6e47"/>
+              <circle cx="122" cy="100" r="36" fill="#2e7d5b"/>
+              <circle cx="288" cy="114" r="40" fill="#1b6e47"/>
+              <rect x="150" y="72" width="110" height="86" rx="4" fill="#ffffff" stroke="#1e293b" stroke-width="2"/>
+              <polygon points="142,72 268,72 254,52 156,52" fill="#b91c1c"/>
+              <rect x="174" y="96" width="20" height="28" rx="10" fill="#c98a18"/>
+              <rect x="214" y="96" width="20" height="28" rx="10" fill="#c98a18"/>
+              <rect x="0" y="158" width="360" height="20" fill="#1b6e47"/>
+              <rect x="0" y="178" width="360" height="42" fill="#27323f"/>
+            </svg>
+          </div>
+          <div class="memorial-body">
+            <h3 class="memorial-title">Rimbunnya Pohon di Tengah Kota</h3>
+            <p class="memorial-quote">"Anak-anak senang sekali saat bus melintas pelan di bawah pepohonan rindang sekitar Balai Kota."</p>
+            <div class="memorial-footer">
+              <span class="memorial-author">Anonymous<br>· Nov 2026</span>
+              <button type="button" class="btn-memorial-share" data-share-memory="Rimbunnya Pohon di Tengah Kota — Anonymous" aria-label="Bagikan cerita" title="Bagikan cerita"><img src="assets/share.svg" alt="" class="memorial-share-icon"></button>
+            </div>
+          </div>
+        </article>
+
+        <!-- Row 3 - Card 7: Jl. Diponegoro -->
+        <article class="memorial-card">
+          <div class="memorial-media">
+            <span class="memorial-tag">Diponegoro</span>
+            <svg viewBox="0 0 360 220" class="memorial-svg" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <rect width="360" height="220" fill="#efe4cb"/>
+              <rect x="52" y="68" width="256" height="90" rx="4" fill="#ffffff" stroke="#1e293b" stroke-width="2"/>
+              <polygon points="44,68 316,68 302,48 58,48" fill="#3b4754"/>
+              <rect x="86" y="92" width="36" height="44" rx="4" fill="#c98a18"/>
+              <rect x="162" y="92" width="36" height="66" rx="4" fill="#b91c1c"/>
+              <rect x="238" y="92" width="36" height="44" rx="4" fill="#c98a18"/>
+              <rect x="0" y="158" width="360" height="20" fill="#1b6e47"/>
+              <rect x="0" y="178" width="360" height="42" fill="#27323f"/>
+            </svg>
+          </div>
+          <div class="memorial-body">
+            <h3 class="memorial-title">Singgah Dekat Museum Geologi</h3>
+            <p class="memorial-quote">"Tur singkat tapi informatif—dari Halte Diponegoro kami lanjut jalan kaki ke Museum Geologi."</p>
+            <div class="memorial-footer">
+              <span class="memorial-author">Anonymous<br>· Okt 2026</span>
+              <button type="button" class="btn-memorial-share" data-share-memory="Singgah Dekat Museum Geologi — Anonymous" aria-label="Bagikan cerita" title="Bagikan cerita"><img src="assets/share.svg" alt="" class="memorial-share-icon"></button>
+            </div>
+          </div>
+        </article>
+
+        <!-- Row 3 - Card 8: Dago -->
+        <article class="memorial-card">
+          <div class="memorial-media">
+            <span class="memorial-tag">Koridor Utara</span>
+            <svg viewBox="0 0 360 220" class="memorial-svg" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <rect width="360" height="220" fill="#dcebf1"/>
+              <circle cx="88" cy="106" r="44" fill="#2e7d5b"/>
+              <circle cx="272" cy="106" r="44" fill="#1b6e47"/>
+              <rect x="0" y="158" width="360" height="20" fill="#1b6e47"/>
+              <rect x="0" y="178" width="360" height="42" fill="#27323f"/>
+              <rect x="116" y="128" width="128" height="46" rx="10" fill="#b91c1c" stroke="#1e293b" stroke-width="2"/>
+              <rect x="128" y="136" width="24" height="16" rx="3" fill="#ffffff"/>
+              <rect x="158" y="136" width="24" height="16" rx="3" fill="#ffffff"/>
+              <rect x="188" y="136" width="24" height="16" rx="3" fill="#ffffff"/>
+              <circle cx="144" cy="174" r="10" fill="#1e293b" stroke="#ffffff" stroke-width="2"/>
+              <circle cx="216" cy="174" r="10" fill="#1e293b" stroke="#ffffff" stroke-width="2"/>
+            </svg>
+          </div>
+          <div class="memorial-body">
+            <h3 class="memorial-title">Udara Sejuk Menuju Bandung Utara</h3>
+            <p class="memorial-quote">"Naik Bandros sesi pagi bikin betah duduk di pinggir jendela menikmati udara sejuk Bandung."</p>
+            <div class="memorial-footer">
+              <span class="memorial-author">Anonymous<br>· Okt 2026</span>
+              <button type="button" class="btn-memorial-share" data-share-memory="Udara Sejuk Menuju Bandung Utara — Anonymous" aria-label="Bagikan cerita" title="Bagikan cerita"><img src="assets/share.svg" alt="" class="memorial-share-icon"></button>
+            </div>
+          </div>
+        </article>
+
+        <!-- Row 3 - Card 9: Jalan Braga -->
+        <article class="memorial-card">
+          <div class="memorial-media">
+            <span class="memorial-tag">Wisata Foto</span>
+            <svg viewBox="0 0 360 220" class="memorial-svg" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <rect width="360" height="220" fill="#efe4cb"/>
+              <rect x="96" y="54" width="168" height="106" rx="14" fill="#ffffff" stroke="#1e293b" stroke-width="2.5"/>
+              <circle cx="180" cy="107" r="30" fill="#b91c1c" stroke="#1e293b" stroke-width="2"/>
+              <circle cx="180" cy="107" r="14" fill="#ffffff"/>
+              <rect x="148" y="40" width="64" height="16" rx="4" fill="#27323f"/>
+              <circle cx="236" cy="74" r="6" fill="#eab308"/>
+              <rect x="0" y="174" width="360" height="46" fill="#27323f"/>
+            </svg>
+          </div>
+          <div class="memorial-body">
+            <h3 class="memorial-title">Banyak Sudut Klasik untuk Difoto</h3>
+            <p class="memorial-quote">"Setiap belokan selalu ada bangunan tua unik yang sayang kalau dilewatkan tanpa kamera."</p>
+            <div class="memorial-footer">
+              <span class="memorial-author">Anonymous<br>· Sep 2026</span>
+              <button type="button" class="btn-memorial-share" data-share-memory="Banyak Sudut Klasik untuk Difoto — Anonymous" aria-label="Bagikan cerita" title="Bagikan cerita"><img src="assets/share.svg" alt="" class="memorial-share-icon"></button>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================================================
+       GLOBAL TOP NAVBAR (Desktop & Mobile Header)
+       ========================================================================== -->
+  <header class="site-header" id="site-header">
+    <div class="nav-container">
+      <a href="#beranda" class="nav-brand" data-nav-view="beranda">
+        <div class="brand-logo">
+          <img src="assets/bus-icon.svg" alt="Logo Bandros" class="brand-icon">
+        </div>
+        <div class="brand-text">
+          <span class="brand-title">BANDROS</span>
+          <span class="brand-subtitle">Bandung Tour on Bus</span>
+        </div>
+      </a>
+
+      <div class="nav-actions">
+        <div class="landing-lang-switch" id="booking-lang-switch" role="group" aria-label="Pilih Bahasa">
+          <button type="button" class="lang-pill active" data-lang="id" aria-pressed="true">ID</button>
+          <button type="button" class="lang-pill" data-lang="en" aria-pressed="false">EN</button>
+        </div>
+
+        <button class="icon-action-btn btn-outlined" id="btn-share-app" type="button" aria-label="Bagikan tautan Bandros" title="Bagikan jadwal Bandros">
+          <img src="assets/share.svg" alt="" class="share-svg-icon">
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==========================================================================
+       MAIN APPLICATION SHELL
+       ========================================================================== -->
+  <div class="app-shell" id="app-shell">
+    <main class="main-content" id="main-content">
+
+      <!-- ====================================================================
+           VIEW 1: BERANDA (Pemesanan Tiket & Alur Checkout)
+           ==================================================================== -->
+      <section class="page-view active" id="view-beranda" aria-label="Pemesanan Tiket Bandros">
+
+        <!-- ================================================================
+             STEP 1: CARI & PILIH JADWAL KEBERANGKATAN
+             ================================================================ -->
+                <div class="booking-step active" id="booking-step-1">
+          <div class="container session-picker-wrap">
+            <div class="session-picker-topbar" id="session-picker-topbar">
+              <button type="button" class="btn-outlined btn-back-landing" id="btn-back-to-landing">← Kembali</button>
+            </div>
+            <div class="session-cards-grid" id="booking-session-picker" role="group" aria-label="Pilih Sesi Waktu Tur">
+              <button type="button" class="session-big-btn active" data-session="pagi" aria-pressed="true">
+                <img src="assets/images/session-pagi.jpg" alt="" class="session-big-img" aria-hidden="true">
+                <div class="session-big-scrim" aria-hidden="true"></div>
+                <div class="session-big-content">
+                  <strong class="session-big-name">Pagi</strong>
+                  <span class="session-big-time">08.00 – 11.00 WIB</span>
+                </div>
+              </button>
+
+              <button type="button" class="session-big-btn" data-session="siang" aria-pressed="false">
+                <img src="assets/images/dest-braga.jpg" alt="" class="session-big-img" aria-hidden="true">
+                <div class="session-big-scrim" aria-hidden="true"></div>
+                <div class="session-big-content">
+                  <strong class="session-big-name">Siang</strong>
+                  <span class="session-big-time">12.00 – 15.00 WIB</span>
+                </div>
+              </button>
+
+              <button type="button" class="session-big-btn" data-session="sore" aria-pressed="false">
+                <img src="assets/images/session-malam.jpg" alt="" class="session-big-img" aria-hidden="true">
+                <div class="session-big-scrim" aria-hidden="true"></div>
+                <div class="session-big-content">
+                  <strong class="session-big-name">Malam</strong>
+                  <span class="session-big-time">16.00 – 19.00 WIB</span>
+                </div>
+              </button>
+            </div>
+
+            <!-- Schedule Pages per Session -->
+            <div class="session-empty-page" id="session-page-pagi" hidden>
+              <div class="session-page-topbar">
+                <button type="button" class="btn-outlined btn-back-sessions" data-back-sessions>← Kembali</button>
+                <div class="session-page-heading">
+                  <h2 class="session-page-title">Jadwal Pagi</h2>
+                  <p class="session-page-sub">Keberangkatan 08.00 – 11.00 WIB</p>
+                </div>
+              </div>
+              <div class="session-schedule-list" id="session-list-pagi"></div>
+            </div>
+
+            <div class="session-empty-page" id="session-page-siang" hidden>
+              <div class="session-page-topbar">
+                <button type="button" class="btn-outlined btn-back-sessions" data-back-sessions>← Kembali</button>
+                <div class="session-page-heading">
+                  <h2 class="session-page-title">Jadwal Siang</h2>
+                  <p class="session-page-sub">Keberangkatan 12.00 – 15.00 WIB</p>
+                </div>
+              </div>
+              <div class="session-schedule-list" id="session-list-siang"></div>
+            </div>
+
+            <div class="session-empty-page" id="session-page-sore" hidden>
+              <div class="session-page-topbar">
+                <button type="button" class="btn-outlined btn-back-sessions" data-back-sessions>← Kembali</button>
+                <div class="session-page-heading">
+                  <h2 class="session-page-title">Jadwal Malam</h2>
+                  <p class="session-page-sub">Keberangkatan 16.00 – 19.00 WIB</p>
+                </div>
+              </div>
+              <div class="session-schedule-list" id="session-list-sore"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ================================================================
+             STEP 2: FORM DATA PEMESAN
+             ================================================================ -->
+        <div class="booking-step" id="booking-step-2">
+          <div class="container checkout-container">
+            <div class="step-back-bar">
+              <button type="button" class="btn-text btn-back-step" id="btn-back-to-step1">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+                <span>Kembali Pilih Jadwal</span>
+              </button>
+              <span class="step-badge-pill">Langkah 2 dari 3 &bull; Data Pemesan</span>
+            </div>
+
+            <div class="checkout-grid">
+              <div class="checkout-main-card">
+                <h2 class="checkout-title">Data Pemesan &amp; Kontak E-Ticket</h2>
+                <p class="checkout-subtitle">E-Ticket digital dan kode QR boarding akan diterbitkan atas nama pemesan di bawah ini.</p>
+
+                <form id="passenger-form" novalidate>
+                  <div class="form-field">
+                    <label class="control-label">Jumlah Penumpang <span class="req">*</span></label>
+                    <div class="qty-stepper-inline">
+                      <button type="button" class="stepper-btn btn-outlined" id="qty-minus" aria-label="Kurangi penumpang">-</button>
+                      <span class="stepper-value" id="qty-display">1</span>
+                      <button type="button" class="stepper-btn btn-outlined" id="qty-plus" aria-label="Tambah penumpang">+</button>
+                      <span class="stepper-unit">Orang (Maks. 10)</span>
+                    </div>
+                  </div>
+
+                  <div class="form-field">
+                    <label for="input-fullname">Nama Lengkap Pemesan <span class="req">*</span></label>
+                    <input type="text" id="input-fullname" name="fullname" placeholder="Contoh: Raka Pratama" autocomplete="name" required>
+                    <span class="field-error" id="err-fullname" aria-live="polite"></span>
+                  </div>
+
+                  <div class="form-row-2">
+                    <div class="form-field">
+                      <label for="input-phone">Nomor WhatsApp / HP <span class="req">*</span></label>
+                      <input type="tel" id="input-phone" name="phone" placeholder="081234567890" autocomplete="tel" required>
+                      <span class="field-hint">Format aktif Indonesia (08xx / +628xx)</span>
+                      <span class="field-error" id="err-phone" aria-live="polite"></span>
+                    </div>
+
+                    <div class="form-field">
+                      <label for="input-email">Alamat Email <span class="req">*</span></label>
+                      <input type="email" id="input-email" name="email" placeholder="nama@email.com" autocomplete="email" required>
+                      <span class="field-hint">Salinan E-Ticket dikirim ke email ini</span>
+                      <span class="field-error" id="err-email" aria-live="polite"></span>
+                    </div>
+                  </div>
+
+                  <div class="form-field">
+                    <label for="input-notes">Catatan Perjalanan (Opsional)</label>
+                    <input type="text" id="input-notes" name="notes" placeholder="Misal: Membawa anak balita, kursi prioritas lansia, atau rombongan">
+                  </div>
+
+                  <div class="boarding-notice-box">
+                    <img src="assets/lock-shield.svg" alt="" class="notice-icon">
+                    <div>
+                      <strong>Info Check-in Halte Bandros:</strong>
+                      <p>Harap tiba di halte keberangkatan minimal <strong>15 menit sebelum jadwal</strong> dan tunjukkan QR Code E-Ticket kepada petugas loket Bandros.</p>
+                    </div>
+                  </div>
+
+                  <div class="form-submit-row mobile-thumb-bar">
+                    <button type="submit" class="btn-primary-cta" id="btn-submit-passenger">
+                      <span>Lanjut ke Pembayaran</span>
+                      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+                    </button>
+                  </div>
+                </form>
+              </div>
+
+              <aside class="checkout-side-card" id="step2-summary-sidebar">
+                <!-- Populated dynamically by JS -->
+              </aside>
+            </div>
+          </div>
+        </div>
+
+        <!-- ================================================================
+             STEP 3: SIMULASI PEMBAYARAN PENUH
+             ================================================================ -->
+        <div class="booking-step" id="booking-step-3">
+          <div class="container checkout-container">
+            <div class="step-back-bar">
+              <button type="button" class="btn-text btn-back-step" id="btn-back-to-step2">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+                <span>Ubah Data Pemesan</span>
+              </button>
+              <div class="countdown-pill" id="payment-countdown-pill">
+                <img src="assets/clock.svg" alt="" class="clock-svg">
+                <span>Selesaikan dalam</span>
+                <strong id="payment-timer-display">10 : 00</strong>
+              </div>
+            </div>
+
+            <div class="checkout-grid">
+              <div class="checkout-main-card">
+                <h2 class="checkout-title">Pilih Metode Pembayaran</h2>
+                <p class="checkout-subtitle">Pilih metode pembayaran nontunai resmi dan ikuti instruksi untuk menerbitkan E-Ticket Anda.</p>
+
+                <!-- Payment Method Accordions -->
+                <div class="pay-methods-list" id="pay-methods-list">
+
+                  <!-- Option 1: QRIS -->
+                  <div class="pay-method-option selected" data-pay-method="qris">
+                    <button type="button" class="pay-option-head" aria-expanded="true">
+                      <span class="pay-option-left">
+                        <span class="pay-badge qris">
+                          <img src="assets/qris-icon.svg" alt="QRIS">
+                          <span>QRIS</span>
+                        </span>
+                        <span class="pay-option-texts">
+                          <strong>QRIS (Semua Bank &amp; E-Wallet)</strong>
+                          <span>Scan instan via BCA, Mandiri, BRI, GoPay, OVO, DANA, ShopeePay</span>
+                        </span>
+                      </span>
+                      <span class="pay-radio-dot" aria-hidden="true"></span>
+                    </button>
+                    <div class="pay-option-body" id="pay-body-qris">
+                      <div class="pay-option-body-inner">
+                        <div class="qris-instruction-panel">
+                          <div class="qris-qr-preview" id="checkout-qris-svg"></div>
+                          <div class="qris-details">
+                            <span class="merchant-tag">MERCHANT RESMI UPT BANDROS</span>
+                            <strong>BANDROS DISHUB KOTA BANDUNG</strong>
+                            <p>NMID: ID1020083948291</p>
+                            <div class="pay-amount-highlight">
+                              <span>Nominal Transfer:</span>
+                              <strong class="js-pay-total-text">Rp22.500</strong>
+                            </div>
+                            <ol class="pay-steps-ol">
+                              <li>Buka aplikasi mobile banking atau e-wallet pilihan Anda.</li>
+                              <li>Pilih menu <strong>Scan QRIS</strong> dan arahkan ke kode di samping.</li>
+                              <li>Periksa nominal dan tekan <strong>Konfirmasi Pembayaran</strong> di bawah.</li>
+                            </ol>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- Option 2: E-Wallet -->
+                  <div class="pay-method-option" data-pay-method="ewallet">
+                    <button type="button" class="pay-option-head" aria-expanded="false">
+                      <span class="pay-option-left">
+                        <span class="pay-badge ewallet">
+                          <img src="assets/dana-wallet.svg" alt="E-Wallet">
+                          <span>DOMPET</span>
+                        </span>
+                        <span class="pay-option-texts">
+                          <strong>E-Wallet (GoPay / OVO / DANA)</strong>
+                          <span>Pembayaran instan langsung terhubung dengan dompet digital</span>
+                        </span>
+                      </span>
+                      <span class="pay-radio-dot" aria-hidden="true"></span>
+                    </button>
+                    <div class="pay-option-body" id="pay-body-ewallet">
+                      <div class="pay-option-body-inner">
+                        <div class="subprovider-pills segmented-control" id="ewallet-providers" style="--tab-count: 3; --active-idx: 0;">
+                          <span class="tab-slider-bg" aria-hidden="true"></span>
+                          <button type="button" class="subprovider-btn segmented-btn active" data-provider="GoPay" data-idx="0">GoPay</button>
+                          <button type="button" class="subprovider-btn segmented-btn" data-provider="OVO" data-idx="1">OVO</button>
+                          <button type="button" class="subprovider-btn segmented-btn" data-provider="DANA" data-idx="2">DANA</button>
+                        </div>
+                        <div class="va-code-box">
+                          <div>
+                            <span class="va-label">Nomor Tujuan / ID Pembayaran (<strong id="ewallet-provider-name">GoPay</strong>)</span>
+                            <div class="va-number-row">
+                              <code id="ewallet-pay-code">0811-2233-9080</code>
+                              <button type="button" class="btn-text btn-copy-code" data-copy-target="ewallet-pay-code">Salin</button>
+                            </div>
+                          </div>
+                          <div class="pay-amount-highlight">
+                            <span>Total Tagihan:</span>
+                            <strong class="js-pay-total-text">Rp22.500</strong>
+                          </div>
+                        </div>
+                        <ol class="pay-steps-ol">
+                          <li>Buka aplikasi <strong class="js-ewallet-name">GoPay</strong> dan pastikan saldo mencukupi.</li>
+                          <li>Pilih transfer/bayar ke merchant <strong>Bandros Bandung</strong> atau nomor tertera.</li>
+                          <li>Setelah transaksi berhasil di aplikasi, klik <strong>Konfirmasi Pembayaran</strong>.</li>
+                        </ol>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- Option 3: Virtual Account -->
+                  <div class="pay-method-option" data-pay-method="va">
+                    <button type="button" class="pay-option-head" aria-expanded="false">
+                      <span class="pay-option-left">
+                        <span class="pay-badge bank">
+                          <span>VA</span>
+                        </span>
+                        <span class="pay-option-texts">
+                          <strong>Transfer Virtual Account (Bank)</strong>
+                          <span>Verifikasi otomatis via BCA VA, Mandiri VA, BNI VA, atau BRI VA</span>
+                        </span>
+                      </span>
+                      <span class="pay-radio-dot" aria-hidden="true"></span>
+                    </button>
+                    <div class="pay-option-body" id="pay-body-va">
+                      <div class="pay-option-body-inner">
+                        <div class="subprovider-pills segmented-control" id="va-providers" style="--tab-count: 4; --active-idx: 0;">
+                          <span class="tab-slider-bg" aria-hidden="true"></span>
+                          <button type="button" class="subprovider-btn segmented-btn active" data-provider="BCA VA" data-va-prefix="88019" data-idx="0">BCA VA</button>
+                          <button type="button" class="subprovider-btn segmented-btn" data-provider="Mandiri VA" data-va-prefix="89022" data-idx="1">Mandiri VA</button>
+                          <button type="button" class="subprovider-btn segmented-btn" data-provider="BNI VA" data-va-prefix="88104" data-idx="2">BNI VA</button>
+                          <button type="button" class="subprovider-btn segmented-btn" data-provider="BRI VA" data-va-prefix="88811" data-idx="3">BRI VA</button>
+                        </div>
+                        <div class="va-code-box">
+                          <div>
+                            <span class="va-label">Nomor Virtual Account (<strong id="va-bank-name">BCA VA</strong>)</span>
+                            <div class="va-number-row">
+                              <code id="va-number-display">88019 0812 3456 789</code>
+                              <button type="button" class="btn-text btn-copy-code" data-copy-target="va-number-display">Salin No. VA</button>
+                            </div>
+                          </div>
+                          <div class="pay-amount-highlight">
+                            <span>Nominal Pasti:</span>
+                            <strong class="js-pay-total-text">Rp22.500</strong>
+                          </div>
+                        </div>
+                        <ol class="pay-steps-ol">
+                          <li>Masuk ke m-Banking atau ATM <strong class="js-va-name">BCA VA</strong> &rarr; menu <strong>Virtual Account</strong>.</li>
+                          <li>Masukkan Nomor Virtual Account di atas dan pastikan nama penerima <strong>TIKET BANDROS</strong>.</li>
+                          <li>Selesaikan transfer lalu tekan tombol <strong>Konfirmasi Pembayaran</strong>.</li>
+                        </ol>
+                      </div>
+                    </div>
+                  </div>
+
+                </div>
+
+                <!-- Expired Notice (hidden unless timer hits 0) -->
+                <div class="expired-warning-box" id="payment-expired-box" style="display: none;">
+                  <strong>Waktu Pembayaran Habis!</strong>
+                  <p>Batas waktu reservasi kursi telah berakhir. Silakan ulangi pemilihan jadwal untuk mengamankan kuota kembali.</p>
+                  <button type="button" class="btn-outlined btn-reset-order" id="btn-restart-expired">Buat Pesanan Baru</button>
+                </div>
+
+                <p class="inline-action-error" id="step3-action-error" role="alert"></p>
+
+                <div class="confirm-pay-footer mobile-thumb-bar">
+                  <button type="button" class="btn-primary-cta btn-confirm-payment" id="btn-confirm-payment">
+                    <img src="assets/lock-pay.svg" alt="" class="lock-pay-svg">
+                    <span>Konfirmasi Pembayaran &bull; <span class="js-pay-total-text">Rp22.500</span></span>
+                  </button>
+                  <p class="pay-guarantee-text">Setelah konfirmasi, E-Ticket digital langsung diterbitkan dan tersimpan otomatis di menu <strong>Tiket Saya</strong>.</p>
+                </div>
+              </div>
+
+              <aside class="checkout-side-card" id="step3-summary-sidebar">
+                <!-- Populated dynamically by JS -->
+              </aside>
+            </div>
+          </div>
+        </div>
+
+      </section>
+
+
+      <!-- ====================================================================
+           VIEW 2: JADWAL & RUTE LENGKAP
+           ==================================================================== -->
+      <section class="page-view" id="view-rute" aria-label="Jadwal dan Rute Lengkap Bandros">
+        <div class="subpage-hero">
+          <div class="container">
+            <span class="hero-pill">INFORMASI OPERASIONAL RESMI</span>
+            <h1>Jadwal Operasional &amp; Peta Rute Bandros</h1>
+            <p>Kenali jam operasional reguler, jadwal Bandros Malam akhir pekan, serta daftar rute wisata Bandros dari Halte Alun-Alun Bandung.</p>
+          </div>
+        </div>
+
+        <div class="container subpage-body">
+          <!-- Operational Hours Weekday vs Weekend -->
+          <div class="ops-hours-grid">
+            <div class="ops-card">
+              <div class="ops-card-badge weekday">HARI KERJA (SENIN – JUMAT)</div>
+              <h3>08.00 – 16.00 WIB</h3>
+              <p>Keberangkatan setiap 1 jam sekali dari Halte Alun-Alun Bandung. Keberangkatan sesi terakhir pukul <strong>16.00 WIB</strong>.</p>
+              <ul class="ops-bullets">
+                <li>Durasi keliling: &plusmn; 45 menit per putaran</li>
+                <li>Kapasitas armada: 20 penumpang / bus</li>
+                <li>Didampingi pemandu wisata (Tour Guide)</li>
+              </ul>
+            </div>
+
+            <div class="ops-card">
+              <div class="ops-card-badge weekend">AKHIR PEKAN (SABTU – MINGGU &amp; LIBUR)</div>
+              <h3>08.00 – 19.00 WIB</h3>
+              <p>Selain jadwal reguler siang hari, tersedia layanan khusus <strong>Bandros Malam</strong> pada sesi pukul <strong>17.00, 18.00, dan 19.00 WIB</strong> dengan pencahayaan malam Kota Bandung &amp; Braga.</p>
+              <ul class="ops-bullets">
+                <li>Sesi reguler: 08.00 – 16.00 WIB</li>
+                <li>Sesi Bandros Malam: 17.00 – 19.00 WIB (Pusat Kota &amp; Braga)</li>
+                <li>Disarankan pesan lebih awal karena kuota cepat penuh</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="dishub-note-banner">
+            <strong>Catatan Operasional Dishub Kota Bandung:</strong>
+            <span>Untuk saat ini seluruh keberangkatan dilayani dari Halte Alun-Alun Bandung. Armada bus yang beroperasi di lapangan mengikuti penjadwalan resmi UPT Angkutan Kota Bandung.</span>
+          </div>
+        </div>
+      </section>
+
+
+      <!-- ====================================================================
+           VIEW 4: PROMO & TARIF RESMI
+           ==================================================================== -->
+      <section class="page-view" id="view-promo" aria-label="Tarif Resmi dan Promo Bandros">
+        <div class="subpage-hero">
+          <div class="container">
+            <span class="hero-pill">TARIF &amp; PENAWARAN</span>
+            <h1>Tarif Resmi &amp; Informasi Perjalanan Bandros</h1>
+            <p>Informasi harga tiket resmi Pemerintah Kota Bandung, ketentuan penumpang, serta panduan naik bus Bandros.</p>
+          </div>
+        </div>
+
+        <div class="container subpage-body">
+          <!-- Official Tariffs -->
+          <h2 class="section-title mb-md">Daftar Tarif Resmi Bandros</h2>
+          <div class="tariff-grid">
+            <div class="tariff-card featured">
+              <span class="tariff-tag">REGULER</span>
+              <h3>Single Trip (1 Rute)</h3>
+              <div class="tariff-price">Rp20.000 <span>/ penumpang</span></div>
+              <p>Berlaku untuk 1 kali perjalanan keliling rute wisata Bandros (&plusmn; 45 menit) mulai dari Halte Alun-Alun Bandung hingga kembali.</p>
+              <button type="button" class="btn-primary-cta btn-tariff-select" data-select-type="single">Pesan Single Trip</button>
+            </div>
+
+            <div class="tariff-card">
+              <span class="tariff-tag muted">KETENTUAN KHUSUS</span>
+              <h3>Anak &lt; 3 Tahun &amp; VIP</h3>
+              <div class="tariff-price">Gratis <span>(Balita dipangku)</span></div>
+              <p>Anak di bawah 3 tahun tidak dikenakan tiket selama duduk di pangkuan orang tua. Untuk tamu VIP/kedinasan tersedia armada khusus melalui reservasi UPT.</p>
+              <button type="button" class="btn-outlined btn-tariff-select" data-goto-rute="true">Lihat Rute &amp; Jadwal</button>
+            </div>
+          </div>
+
+          <!-- Active Promo Vouchers (Hidden while coupon UI is disabled; logic preserved) -->
+          <div id="promo-vouchers-section" style="display: none;">
+            <h2 class="section-title mb-md">Kode Promo Aktif</h2>
+            <div class="promo-cards-grid" id="promo-vouchers-grid"></div>
+          </div>
+
+          <!-- Interactive FAQ -->
+          <h2 class="section-title mb-md">Pertanyaan Umum (FAQ)</h2>
+          <div class="faq-list" id="faq-list">
+            <div class="faq-item">
+              <button type="button" class="faq-question" aria-expanded="false">
+                <span>Di mana titik naik utama bus Bandros?</span>
+                <span class="faq-chevron" aria-hidden="true">+</span>
+              </button>
+              <div class="faq-answer">
+                <div class="faq-answer-inner">
+                  <p>Untuk saat ini titik keberangkatan yang tersedia berada di <strong>Halte Alun-Alun Bandung</strong> (seberang Pendopo Wali Kota / Jl. Dalem Kaum).</p>
+                </div>
+              </div>
+            </div>
+            <div class="faq-item">
+              <button type="button" class="faq-question" aria-expanded="false">
+                <span>Apakah kursi di Bandros menggunakan nomor kursi tertentu?</span>
+                <span class="faq-chevron" aria-hidden="true">+</span>
+              </button>
+              <div class="faq-answer">
+                <div class="faq-answer-inner">
+                  <p>Tidak. Bandros menggunakan sistem <strong>kuota per jam keberangkatan</strong> (maksimal 20 penumpang per unit). Penumpang dapat memilih posisi duduk bebas saat boarding di halte sesuai urutan kedatangan.</p>
+                </div>
+              </div>
+            </div>
+            <div class="faq-item">
+              <button type="button" class="faq-question" aria-expanded="false">
+                <span>Apakah Bandros tetap beroperasi saat hujan?</span>
+                <span class="faq-chevron" aria-hidden="true">+</span>
+              </button>
+              <div class="faq-answer">
+                <div class="faq-answer-inner">
+                  <p>Ya, bus Bandros dilengkapi atap pelindung dan tirai plastik transparan pada sisi jendela terbuka yang dapat diturunkan saat hujan turun sehingga perjalanan tetap nyaman.</p>
+                </div>
+              </div>
+            </div>
+            <div class="faq-item">
+              <button type="button" class="faq-question" aria-expanded="false">
+                <span>Bisakah saya membatalkan tiket yang sudah dibayar?</span>
+                <span class="faq-chevron" aria-hidden="true">+</span>
+              </button>
+              <div class="faq-answer">
+                <div class="faq-answer-inner">
+                  <p>Bisa. Buka menu <strong>Tiket Saya</strong>, pilih tiket berstatus Aktif, lalu tekan tombol <strong>Batalkan</strong>. Kuota kursi akan otomatis dikembalikan ke jadwal terkait.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- ========================================================================
+         MOBILE STICKY BOTTOM NAVIGATION BAR
+         ======================================================================== -->
+  </div>
+
+  <!-- ==========================================================================
+       MODALS: E-TICKET DIGITAL & CANCEL CONFIRMATION
+       ========================================================================== -->
+  <!-- E-Ticket Boarding Pass Modal -->
+  <div class="modal-backdrop" id="eticket-modal" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="eticket-modal-title">
+    <div class="modal-dialog eticket-dialog">
+      <div class="modal-sheet-handle" aria-hidden="true"></div>
+      <div class="modal-header">
+        <h3 id="eticket-modal-title">E-Ticket Digital Bandros</h3>
+        <button type="button" class="btn-text modal-close-btn" id="btn-close-eticket" aria-label="Tutup">&times;</button>
+      </div>
+      <div class="modal-body" id="eticket-modal-body">
+        <!-- Populated dynamically with boarding pass, QR code & actions -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Cancel Confirmation Modal -->
+  <div class="modal-backdrop" id="cancel-modal" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="cancel-modal-title">
+    <div class="modal-dialog cancel-dialog">
+      <div class="modal-sheet-handle" aria-hidden="true"></div>
+      <div class="modal-header">
+        <h3 id="cancel-modal-title">Konfirmasi Pembatalan Tiket</h3>
+        <button type="button" class="btn-text modal-close-btn" id="btn-close-cancel" aria-label="Tutup">&times;</button>
+      </div>
+      <div class="modal-body">
+        <p class="cancel-desc">Apakah Anda yakin ingin membatalkan tiket <strong id="cancel-booking-code">BDRS-0000</strong>? Kuota kursi akan otomatis dikembalikan ke jadwal keberangkatan.</p>
+        <div class="cancel-actions">
+          <button type="button" class="btn-outlined" id="btn-cancel-abort">Kembali</button>
+          <button type="button" class="btn-primary-cta btn-danger-fill" id="btn-cancel-confirm">Ya, Batalkan Tiket</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Diagonal Wave Transition Overlay -->
+  <div class="curl-wave-overlay" id="curl-wave-overlay" aria-hidden="true"></div>
+
+  <!-- Toast Notification -->
+  <div class="toast-notification" id="toast-notif" role="status" aria-live="polite" aria-hidden="true">
+    <span id="toast-msg">Notifikasi</span>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
